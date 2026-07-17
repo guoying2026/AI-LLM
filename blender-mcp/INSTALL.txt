@@ -1,0 +1,27 @@
+Blender MCP 本机安装步骤
+========================
+
+1) 安装 uv（若未安装）
+   macOS:  brew install uv
+   Linux:  curl -LsSf https://astral.sh/uv/install.sh | sh
+   Windows: powershell -c "irm https://astral.sh/uv/install.ps1 | iex"
+
+2) 安装本插件到 Blender
+   - 打开 Blender
+   - Edit > Preferences > Add-ons > Install...
+   - 选择本目录下的 addon.py
+   - 勾选启用 "Interface: Blender MCP"
+
+3) Cursor MCP 配置
+   - 项目已包含 .cursor/mcp.json
+   - 或在 Cursor: Ctrl/Cmd+Shift+J → Tools & MCP 中确认 blender 已启用
+   - 完全退出并重启 Cursor
+
+4) 启动连接
+   - Blender 3D 视图按 N → BlenderMCP 标签
+   - 点击 Connect / Start Server（默认端口 9876）
+   - 不要在终端手动跑 uvx blender-mcp
+   - 不要同时在 Cursor 和 Claude Desktop 各开一份
+
+5) 验证
+   在 Cursor Agent 中问: Get information about the current Blender scene
