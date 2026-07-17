@@ -1,0 +1,32 @@
+Blender MCP — 完整流程
+======================
+
+本仓库已包含：
+  - .cursor/mcp.json          Cursor MCP 配置（uvx blender-mcp）
+  - blender-mcp/addon.py      Blender 插件
+  - blender-mcp/scripts/      一键安装 / 启动 / 验证
+
+A. 本机（推荐：有 Blender GUI）
+-------------------------------
+1. 安装 uv:  https://docs.astral.sh/uv/
+2. 安装/打开 Blender 3.0+
+3. 运行:  bash blender-mcp/scripts/setup.sh
+4. 打开 Cursor 本仓库 → Tools & MCP 确认 blender 启用 → 重启 Cursor
+5. 启动 Blender，按 N → BlenderMCP（插件会自动开服务，端口 9876）
+   或运行: bash blender-mcp/scripts/start-blender-mcp.sh
+6. 验证: bash blender-mcp/scripts/verify.sh
+7. 在 Cursor Agent 问: Get information about the current Blender scene
+
+B. 无界面环境（Xvfb）
+---------------------
+1. 安装 Blender + xvfb + libegl1
+2. bash blender-mcp/scripts/setup.sh
+3. bash blender-mcp/scripts/start-blender-mcp.sh
+4. bash blender-mcp/scripts/verify.sh
+
+注意
+----
+- 不要在终端手动长期跑 uvx blender-mcp（由 Cursor 拉起）
+- 不要同时在 Cursor 与 Claude Desktop 各开一份 MCP
+- Windows 若 uvx 找不到，把 .cursor/mcp.json 改成:
+  "command":"cmd","args":["/c","uvx","--python","3.11","blender-mcp"]
